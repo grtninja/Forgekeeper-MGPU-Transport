@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Eddie Silvia / Forgekeeper
+// Copyright (c) 2026 Forgekeeper (grtninja)
 // SPDX-License-Identifier: MIT
 #include <algorithm>
 #include <set>
