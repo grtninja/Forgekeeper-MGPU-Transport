@@ -58,3 +58,9 @@ VRAM, or a validated ComfyUI workflow. Those are separate acceptance checks.
 ## License
 
 MIT. See LICENSE and NOTICE.md.
+
+## Cross-adapter timing and correctness benchmark
+
+The standalone [108-case D3D12 benchmark](benchmarks/d3d12-transport/README.md)
+verifies 1, 4 and 16 MiB transfers with same-adapter controls. It reports
+per-queue GPU timings and verified bytes separately from host wait time.
