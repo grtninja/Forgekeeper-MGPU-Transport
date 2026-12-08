@@ -1,11 +1,20 @@
 # Forgekeeper MGPU Transport
 
-A Windows D3D12 library and executable example for offloading texture work to a
-different physical GPU. The source GPU exports a texture through a shared
-cross-adapter heap. The worker GPU imports it, executes an actual HLSL compute
-shader, and returns the output. GPU queue waits and signals order both
-directions without an intervening CPU wait. The example reads back only the
-final result and verifies all 262,144 words.
+**A Windows D3D12 example for moving a texture to a second physical GPU, running compute there, and verifying the result after it comes back.**
+
+| What you can try | What you should expect |
+| --- | --- |
+| [Run the two-GPU example](#build-and-run) | A round trip with real HLSL compute and a final correctness check over all 262,144 words. |
+| [Explore the 108-case benchmark](benchmarks/d3d12-transport/README.md) | Timing and correctness checks at 1, 4, and 16 MiB, including same-adapter controls. |
+| [See the tested hardware and limits](#what-is-verified) | Six ordered pairings passed with zero data mismatches on two RTX 5060 Ti cards and one RTX 4060 Ti. This is transport, not pooled VRAM or game frame generation. |
+
+```mermaid
+flowchart LR
+  A["Source GPU: input texture"] -->|"Shared cross-adapter resource"| B["Worker GPU: HLSL compute"]
+  B -->|"Result returned to source GPU"| C["Read back once and verify"]
+```
+
+Built for Windows graphics developers and local GPU experimenters who want a small example before integrating cross-adapter work into their own application.
 
 ## Build and run
 
